@@ -5,3 +5,5 @@
 실습은 요청할 때마다 한 단원씩 추가합니다. 각 단원에는 실습한 내용과 결과를 기록합니다.
 
 - [01 · 원문에서 답변의 근거 찾기](./ABSORB/01-find-evidence.md)
+- [02 · 키워드로 근거 검색하기](./ABSORB/02-keyword-search.md)
+- [03 · 앞 문장을 함께 가져오기](./ABSORB/03-add-neighbor.md)
