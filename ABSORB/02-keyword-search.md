@@ -7,9 +7,12 @@
 01단원에서 `sentences`를 만든 Python 창에 아래 코드를 붙여 넣으세요. 창을 닫았다면 01단원의 코드를 먼저 다시 실행하세요.
 
 ```python
+# sentences는 01단원에서 만든 원문 문장 리스트다. 검색어는 여기서 바꾼다.
 keyword = "가평군"
 
+# 원문 전체에 번호를 붙인 뒤 걸러야, 검색어를 바꿔도 문장 ID가 유지된다.
 for number, sentence in enumerate(sentences, start=1):
+    # 검색어 문자열이 문장에 그대로 들어 있는 경우에만 출력한다.
     if keyword in sentence:
         print(f"[S{number}] {sentence}")
 ```

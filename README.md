@@ -9,3 +9,4 @@
 - [03 · 앞 문장을 함께 가져오기](./ABSORB/03-add-neighbor.md)
 - [04 · 검색한 문장으로 답변 요청하기](./ABSORB/04-build-prompt.md)
 - [05 · 검색 오류와 답변 오류 구분하기](./ABSORB/05-diagnose-errors.md)
+- [06 · 키워드로 검색 순위 매기기](./ABSORB/06-rank-keywords.md)

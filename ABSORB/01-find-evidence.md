@@ -12,9 +12,12 @@ RAG에서 검색 단계가 하는 일은 **답변에 필요한 근거 문장을 
 import re
 from pathlib import Path
 
+# 저장소 루트에서 원문을 읽는다. 한글을 그대로 읽도록 UTF-8을 지정한다.
 text = Path("fiction.txt").read_text(encoding="utf-8").strip()
+# 문장 끝 기호는 인용할 때도 필요하다. 기호 바로 뒤의 공백만 경계로 삼는다.
 sentences = re.split(r"(?<=[.!?])\s+", text)
 
+# 원문 순서대로 1번부터 번호를 붙인다. 이후 검색과 답변에서도 이 ID를 쓴다.
 for number, sentence in enumerate(sentences, start=1):
     print(f"[S{number}] {sentence}")
 ```

@@ -8,16 +8,20 @@
 
 ```python
 keyword = "베이컨"
+# 직접 일치한 위치와 답변에 전달할 위치를 따로 둔다. 둘 다 0부터 센다.
 matches = []
+# 같은 문장이 검색에도 걸리고 앞 문장으로도 추가될 수 있어 집합을 쓴다.
 context_indices = set()
 
 for index, sentence in enumerate(sentences):
     if keyword in sentence:
         matches.append(index)
         context_indices.add(index)
+        # 첫 문장의 앞을 찾으면 인덱스가 -1이 되어 마지막 문장을 가져오게 된다.
         if index > 0:
             context_indices.add(index - 1)
 
+# 출력용 ID는 1부터 센다. 집합에 담긴 위치는 정렬해 원문 순서로 보여 준다.
 print("검색된 ID", [f"S{i + 1}" for i in matches])
 for i in sorted(context_indices):
     print(f"[S{i + 1}] {sentences[i]}")

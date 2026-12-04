@@ -6,18 +6,15 @@ sentences = re.split(r"(?<=[.!?])\s+", text)
 
 for number, sentence in enumerate(sentences, start=1):
     print(f"[S{number}] {sentence}")
+keywords = ["베이컨", "대접"]
+top_k = 1
+hits = []
 
-keyword = "비밀기지"
-matches = []
-context_indices = set()
+for number, sentence in enumerate(sentences, start=1):
+    score = sum(word in sentence for word in keywords)
+    if score > 0:
+        hits.append((number, score))
 
-for index, sentence in enumerate(sentences):
-    if keyword in sentence:
-        matches.append(index)
-        context_indices.add(index)
-        if index > 0:
-            context_indices.add(index - 1)
-
-print("검색된 ID", [f"S{i + 1}" for i in matches])
-for i in sorted(context_indices):
-    print(f"[S{i + 1}] {sentences[i]}")
+hits.sort(key=lambda hit: hit[1], reverse=True)
+for number, score in hits[:top_k]:
+    print(f"[S{number}] {score}점")
